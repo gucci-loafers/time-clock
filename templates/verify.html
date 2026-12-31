@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify email</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<h1>Check your email</h1>
+{% for m in get_flashed_messages() %}<p>{{ m }}</p>{% endfor %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="code" placeholder="6-digit code" inputmode="numeric" required>
+  <button>Verify</button>
+</form>

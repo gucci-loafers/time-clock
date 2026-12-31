@@ -1,0 +1,9 @@
+body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; text-align: center; }
+form { display: inline; }
+button { font-size: 1.2rem; padding: 0.8rem 1.5rem; margin: 0.3rem; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid #ccc; padding: 0.5rem; }
+td { height: 3.5rem; vertical-align: top; }
+
+input { display: block; margin: 0.5rem auto; padding: 0.6rem; font-size: 1rem; }
