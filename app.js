@@ -3,11 +3,13 @@ const $ = (id) => document.getElementById(id);
 let shown = new Date();
 shown.setDate(1);
 let pendingEmail = "";
+let resetting = false;
+let codeAccepted = false;
 
 const say = (text) => ($("message").textContent = text);
 
 function show(view) {
-  for (const id of ["auth", "verify", "clock"]) $(id).hidden = id !== view;
+  for (const id of ["auth", "verify", "recover", "clock"]) $(id).hidden = id !== view;
 }
 
 async function draw() {
@@ -79,7 +81,50 @@ $("google").onclick = () =>
     options: { redirectTo: location.origin + location.pathname },
   });
 
-$("logout").onclick = () => db.auth.signOut();
+$("logout").onclick = async () => {
+  const { error } = await db.auth.signOut({ scope: "local" });
+  if (error) say(error.message);
+};
+
+$("forgot").onclick = () => {
+  resetting = true;
+  codeAccepted = false;
+  $("recover").reset();
+  say("");
+  show("recover");
+};
+
+$("sendcode").onclick = async () => {
+  const email = $("recover").elements.email;
+  if (!email.reportValidity()) return;
+  const { error } = await db.auth.resetPasswordForEmail(email.value);
+  say(error ? error.message : "If that account exists, a code is on its way.");
+};
+
+$("recover").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target.elements;
+  if (!codeAccepted) {
+    const { error } = await db.auth.verifyOtp({
+      email: f.email.value, token: f.code.value.trim(), type: "recovery",
+    });
+    if (error) return say(error.message);
+    codeAccepted = true;
+  }
+  const { error } = await db.auth.updateUser({ password: f.password.value });
+  if (error) return say(error.message);
+  resetting = false;
+  say("Password changed.");
+  show("clock");
+  draw();
+};
+
+$("cancel").onclick = async () => {
+  await db.auth.signOut();
+  resetting = false;
+  say("");
+  show("auth");
+};
 
 for (const [id, fn] of [["in", "check_in"], ["out", "check_out"]]) {
   $(id).onclick = async () => {
@@ -94,6 +139,7 @@ $("next").onclick = () => { shown.setMonth(shown.getMonth() + 1); draw(); };
 
 db.auth.onAuthStateChange((event, session) => {
   setTimeout(() => {
+    if (resetting) return;
     show(session ? "clock" : "auth");
     if (session) draw();
   });

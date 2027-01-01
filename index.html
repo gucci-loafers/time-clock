@@ -16,6 +16,7 @@
       <input name="password" type="password" placeholder="Password" required>
       <button>Log in</button>
     </form>
+    <button type="button" id="forgot">Forgot password?</button>
     <p>or</p>
     <button id="google">Log in with Google</button>
     <h2>Create account</h2>
@@ -33,6 +34,15 @@
     <button>Verify</button>
   </form>
 
+  <form id="recover" hidden>
+    <input name="email" type="email" placeholder="Email" required>
+    <button type="button" id="sendcode">Send code</button>
+    <input name="code" inputmode="numeric" placeholder="Code from email" required>
+    <input name="password" type="password" placeholder="New password (8+ characters)" minlength="8" required>
+    <button>Save new password</button>
+    <button type="button" id="cancel">Cancel</button>
+  </form>
+
   <section id="clock" hidden>
     <button id="logout">Log out</button>
     <p id="status"></p>
@@ -44,8 +54,8 @@
       <tbody id="days"></tbody>
     </table>
   </section>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
