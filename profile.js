@@ -29,3 +29,11 @@ $("profile").onsubmit = async (e) => {
 
 $("closeprofile").onclick = closeProfile;
 $("logout").addEventListener("click", closeProfile);
+
+document.addEventListener("pointerdown", (e) => {
+  if (!$("user").contains(e.target)) $("user").open = false;
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") $("user").open = false;
+});
