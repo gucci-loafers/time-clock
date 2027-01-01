@@ -2,7 +2,7 @@
 
 :root {
   --bg: #101216; --surface: #191c22; --ink: #e9ebef; --muted: #9097a3; --line: #2b2f37;
-  --accent: #f0647d; --on-accent: #101216; --chip: #23272e; --go: #6fd198;
+  --accent: #D16FA8; --on-accent: #101216; --chip: #23272e; --go: #6fd198;
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }
@@ -32,14 +32,14 @@ button:disabled { opacity: .35; cursor: default; }
 }
 #logout { margin-right: 0; }
 
-/* Status card with a "ticket" edge */
+/* Status card */
 #status {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: 14px; padding: 16px; font: 800 26px/1.1 var(--display); text-transform: uppercase;
 }
 #clock:has(#out:not(:disabled)) #status { border-color: var(--go); color: var(--go); }
 
-#in, #out { min-height: 72px; font: 800 30px var(--display); text-transform: uppercase; }
+#in, #out { width: calc(50% - 6px); min-height: 52px; font: 800 20px var(--display); text-transform: uppercase; }
 #in { background: var(--go); border-color: var(--go); }
 
 /* Month navigation */
