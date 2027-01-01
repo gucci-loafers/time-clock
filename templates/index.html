@@ -19,7 +19,11 @@
     <button {% if not checked_in_at %}disabled{% endif %}>Check Out</button>
   </form>
 
-  <h2>{{ month }}</h2>
+    <h2>
+    <a href="{{ url_for('home', year=previous.year, month=previous.month) }}">&larr;</a>
+    {{ month }}
+    <a href="{{ url_for('home', year=following.year, month=following.month) }}">&rarr;</a>
+  </h2>
   <table>
     <tr>{% for d in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] %}<th>{{ d }}</th>{% endfor %}</tr>
     {% for week in weeks %}

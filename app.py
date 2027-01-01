@@ -1,7 +1,7 @@
 import calendar
 import os
 from contextlib import closing
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, session, url_for
@@ -33,6 +33,12 @@ def now():
 @app.route("/")
 def home():
     today = datetime.now()
+    year = request.args.get("year", today.year, type=int)
+    month = request.args.get("month", today.month, type=int)
+    if not (2000 <= year <= 2100 and 1 <= month <= 12):
+        year, month = today.year, today.month
+    shown = datetime(year, month, 1)
+
     with closing(get_db()) as db:
         open_shift = db.execute(
             "SELECT start FROM shifts WHERE end IS NULL AND user_id = ?",
@@ -40,7 +46,7 @@ def home():
         rows = db.execute(
             "SELECT start, end FROM shifts WHERE end IS NOT NULL "
             "AND start LIKE ? AND user_id = ?",
-            (today.strftime("%Y-%m") + "%", session["user_id"])).fetchall()
+            (shown.strftime("%Y-%m") + "%", session["user_id"])).fetchall()
 
     seconds = {}
     for start, end in rows:
@@ -55,10 +61,12 @@ def home():
 
     return render_template(
         "index.html",
-        month=today.strftime("%B %Y"),
-        weeks=calendar.Calendar().monthdayscalendar(today.year, today.month),
+        month=shown.strftime("%B %Y"),
+        weeks=calendar.Calendar().monthdayscalendar(year, month),
         totals=totals,
         checked_in_at=open_shift[0][11:16] if open_shift else None,
+        previous=shown - timedelta(days=1),
+        following=shown + timedelta(days=32),
     )
 
 
