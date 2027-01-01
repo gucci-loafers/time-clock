@@ -32,10 +32,10 @@
 }
 
 body {
-  position: relative; /* anchors the user menu */
+  position: relative; /* anchors the title and user menu */
   max-width: 480px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 52px 16px 16px; /* top leaves room for the title and user menu */
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif;
@@ -49,7 +49,6 @@ h1, h2 {
   text-transform: uppercase;
 }
 
-h1 { font-size: 40px; }
 h2 { font-size: 26px; }
 
 /* Logo */
@@ -126,14 +125,17 @@ summary {
   height: 48px;
 }
 
-/* ---------- Top bar and user menu ---------- */
+/* ---------- Title and user menu ---------- */
 
-.topbar {
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
-  margin-bottom: 12px;
-  padding-top: 20px;
+/* Top left corner of the page, same height as the user icon */
+h1 {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  font-size: 30px;
+  line-height: 44px; /* icon height, keeps the text centred beside it */
+  white-space: nowrap;
 }
 
 /* Top right corner of the page */
@@ -205,14 +207,6 @@ summary {
 #clock:has(#out:not(:disabled)) #status {
   border-color: var(--go);
   color: var(--go);
-}
-
-.topbar #status {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
 }
 
 #in, #out {
