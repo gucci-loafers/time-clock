@@ -91,3 +91,4 @@ h1 img { max-width: calc(100% - 60px); } /* leaves room for the icon */
 
 body { position: relative; }
 .topbar { padding-top: 20px; }
+.dd button[aria-pressed="true"] { display: none; }
