@@ -16,6 +16,7 @@
   --accent: #D16FA8;
   --on-accent: #101216;
   --go: #6fd198;
+  --edited: #e5b567;
 
   --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
 }
@@ -148,8 +149,17 @@ h1 {
   align-items: center;
 }
 
-/* Round icon */
-#user summary {
+/* Same place as the user icon, on the login page */
+#registerbtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Round icons */
+#user summary, #registerbtn {
   display: grid;
   place-items: center;
   width: 44px;
@@ -295,6 +305,10 @@ td strong {
 
 td:has(strong:not(:empty)) { box-shadow: inset 0 -3px 0 var(--accent); }
 
+/* Days with a changed entry */
+td.edited:has(strong:not(:empty)) { box-shadow: inset 0 -3px 0 var(--edited); }
+td.edited strong { color: var(--edited); }
+
 /* ---------- Export ---------- */
 
 #export { margin-top: 16px; }
@@ -343,3 +357,146 @@ td:has(strong:not(:empty)) { box-shadow: inset 0 -3px 0 var(--accent); }
 
 /* The selected option already shows in the summary */
 .dd button[aria-pressed="true"] { display: none; }
+
+/* ---------- Profile and stats pages ---------- */
+
+/* Same place as the user icon on the clock page */
+#back {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 42px;
+  text-decoration: none;
+}
+
+#myemail { color: var(--muted); }
+
+/* Forms with a label above each field */
+.stack { margin-bottom: 32px; }
+
+.stack label {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: left;
+}
+
+.stack input {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.note { margin: 8px 0; }
+.note:empty { display: none; }
+
+#punches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.punch {
+  margin-bottom: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.punch p { margin: 0; }
+.punch .span { font-weight: 600; }
+.punch .duration { color: var(--muted); }
+
+.punch.edited { border-color: var(--edited); }
+
+.punch .change {
+  margin-top: 6px;
+  color: var(--edited);
+  font-size: 13px;
+}
+
+.punch .stack { margin: 12px 0 0; }
+.punch .note { margin-top: 8px; }
+
+/* Two buttons side by side */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  min-height: 44px;
+  margin: 0;
+  border-color: var(--line);
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.punch .delete { color: var(--accent); }
+
+/* ---------- Dialogs ---------- */
+
+dialog {
+  width: calc(100% - 32px);
+  max-width: 360px;
+  padding: 0; /* on the form instead, so clicks there count as inside */
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog form { padding: 20px; }
+dialog h2 { margin: 0 0 12px; }
+dialog p { margin: 0; }
+#deletetext { font-weight: 600; }
+dialog .stack { margin: 0; }
+dialog .actions { margin-top: 20px; }
+
+/* The button that goes ahead */
+dialog .delete, dialog .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Stats page ---------- */
+
+/* Boxes side by side, sharing the width equally */
+.stats {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 32px;
+}
+
+.stats div {
+  flex: 1;
+  padding: 14px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stats dd {
+  margin: 4px 0 0;
+  font: 800 26px/1.1 var(--display);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+}

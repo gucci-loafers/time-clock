@@ -8,44 +8,11 @@
   <title>PUNCH MONKEY</title>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <h1>PUNCH MONKEY</h1>
   <p id="message"></p>
-  <section id="auth" hidden>
-    <form id="login">
-      <input name="email" type="email" placeholder="Email" required>
-      <input name="password" type="password" placeholder="Password" required>
-      <button>Log in</button>
-    </form>
-    <button type="button" id="forgot">Forgot password?</button>
-    <p>or</p>
-    <button type="button" id="google"><img src="images/google-button.png" alt="Sign in with Google"></button>
-    <h2>Create account</h2>
-    <form id="register">
-      <input name="first" placeholder="First name" required>
-      <input name="last" placeholder="Last name" required>
-      <input name="email" type="email" placeholder="Email" required>
-      <input name="password" type="password" placeholder="Password" minlength="8" required>
-      <button>Create account</button>
-    </form>
-  </section>
-
-  <form id="verify" hidden>
-    <input name="code" inputmode="numeric" placeholder="Code from email" required>
-    <button>Verify</button>
-  </form>
-
-  <form id="recover" hidden>
-    <input name="email" type="email" placeholder="Email" required>
-    <button type="button" id="sendcode">Send code</button>
-    <input name="code" inputmode="numeric" placeholder="Code from email" required>
-    <input name="password" type="password" placeholder="New password (8+ characters)" minlength="8" required>
-    <button>Save new password</button>
-    <button type="button" id="cancel">Cancel</button>
-  </form>
-
   <section id="clock" hidden>
         <div class="topbar">
       <details id="user">
@@ -56,17 +23,11 @@
         </summary>
         <div class="menu">
           <button type="button" id="profilebtn">Profile</button>
+          <button type="button" id="statsbtn">Stats</button>
           <button type="button" id="logout">Log out</button>
         </div>
       </details>
     </div>
-    <form id="profile" hidden>
-      <p id="myemail"></p>
-      <input name="first" placeholder="First name" required>
-      <input name="last" placeholder="Last name" required>
-      <button>Save</button>
-      <button type="button" id="closeprofile">Close</button>
-    </form>
     <p id="status"></p>
     <button id="in">Check In</button>
     <div id="timer" role="timer" hidden></div>
@@ -76,32 +37,11 @@
       <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
       <tbody id="days"></tbody>
     </table>
-        <details id="export">
-      <summary>Export hours</summary>
-      <select id="format">
-        <option value="xlsx">Excel (.xlsx)</option>
-        <option value="csv">CSV (.csv)</option>
-      </select>
-      <select id="range">
-        <option value="week">Last week</option>
-        <option value="month">Last month</option>
-        <option value="year">Last year</option>
-        <option value="custom">Custom</option>
-      </select>
-      <div id="custom" hidden>
-        <label>From <input type="date" id="from"></label>
-        <label>To <input type="date" id="to"></label>
-      </div>
-      <button type="button" id="download">Download</button>
-    </details>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/profile.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="js/export.js"></script>
-  <script src="js/dropdown.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/common.js?v=6"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

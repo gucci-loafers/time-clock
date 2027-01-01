@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Profile – PUNCH MONKEY</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <h1>PUNCH MONKEY</h1>
+  <a id="back" href="./">Back</a>
+  <p id="message"></p>
+
+  <main id="page" hidden>
+    <h2>Profile</h2>
+    <p id="myemail"></p>
+
+    <form id="nameform" class="stack">
+      <label>First name <input name="first" autocomplete="given-name" required></label>
+      <label>Last name <input name="last" autocomplete="family-name" required></label>
+      <p class="note" role="status"></p>
+      <button>Save name</button>
+    </form>
+
+    <!-- Hidden for people who only use Google to log in -->
+    <form id="passform" class="stack" hidden>
+      <h2>Change password</h2>
+      <label>Current password <input name="current" type="password" autocomplete="current-password" required></label>
+      <label>New password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="note" role="status"></p>
+      <button>Change password</button>
+    </form>
+
+    <details id="export">
+      <summary>Export hours</summary>
+      <select id="format">
+        <option value="xlsx">Excel (.xlsx)</option>
+        <option value="csv">CSV (.csv)</option>
+      </select>
+      <select id="range">
+        <option value="week">Last week</option>
+        <option value="month">Last month</option>
+        <option value="year">Last year</option>
+        <option value="custom">Custom</option>
+      </select>
+      <div id="custom" hidden>
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+      </div>
+      <p class="note" role="status"></p>
+      <button type="button" id="download">Download</button>
+    </details>
+
+    <h2>Your punches</h2>
+    <h2><button id="prev" aria-label="Previous month">&laquo;</button> <span id="month"></span> <button id="next" aria-label="Next month">&raquo;</button></h2>
+    <ul id="punches"></ul>
+  </main>
+
+  <dialog id="deletebox" aria-labelledby="deletetitle">
+    <form method="dialog">
+      <h2 id="deletetitle">Delete this punch?</h2>
+      <p id="deletetext"></p>
+      <p>This cannot be undone.</p>
+      <div class="actions">
+        <button value="cancel">Cancel</button>
+        <button value="delete" class="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One entry in the list, filled in by profile.js -->
+  <template id="punch">
+    <li class="punch">
+      <p class="span"></p>
+      <p class="duration"></p>
+      <p class="change" hidden></p>
+      <form class="stack" hidden>
+        <label>Check in <input name="start" type="datetime-local" required></label>
+        <label>Check out <input name="end" type="datetime-local" required></label>
+        <button>Save changes</button>
+      </form>
+      <p class="note" role="status"></p>
+      <div class="actions">
+        <button type="button" class="edit">Edit</button>
+        <button type="button" class="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/common.js?v=6"></script>
+  <script src="js/profile.js?v=6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <script src="js/export.js?v=6"></script>
+  <script src="js/dropdown.js?v=4"></script>
+</body>
+</html>

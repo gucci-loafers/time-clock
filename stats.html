@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Stats – PUNCH MONKEY</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <h1>PUNCH MONKEY</h1>
+  <a id="back" href="./">Back</a>
+  <p id="message"></p>
+
+  <main id="page" hidden>
+    <h2>Hours worked</h2>
+    <dl class="stats">
+      <div><dt>This week</dt><dd id="week"></dd></div>
+      <div><dt>This month</dt><dd id="month"></dd></div>
+      <div><dt>This year</dt><dd id="year"></dd></div>
+    </dl>
+
+    <h2>Average work time</h2>
+    <dl class="stats">
+      <div><dt>Per day</dt><dd id="perday"></dd></div>
+      <div><dt>On Fridays</dt><dd id="fridays"></dd></div>
+    </dl>
+    <p class="hint">Averages cover the last 12 months and only count days you worked. A punch is included once you check out.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/common.js?v=6"></script>
+  <script src="js/stats.js?v=2"></script>
+</body>
+</html>

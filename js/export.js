@@ -16,42 +16,33 @@ function period() {
   }
 }
 
-async function fetchShifts([from, end]) {
-  const all = [];
-  for (let i = 0; ; i += 1000) {
-    const { data, error } = await db.from("shifts")
-      .select("started_at, ended_at")
-      .not("ended_at", "is", null)
-      .gte("started_at", from.toISOString())
-      .lt("started_at", end.toISOString())
-      .order("started_at")
-      .range(i, i + 999);
-    if (error) throw error;
-    all.push(...data);
-    if (data.length < 1000) return all;
-  }
-}
-
 $("range").onchange = () => ($("custom").hidden = $("range").value !== "custom");
 
 $("download").onclick = async () => {
   const dates = period();
-  if (!dates) return say("Choose a valid From and To date.");
+  if (!dates) return note($("export"), "Choose a valid From and To date.");
   try {
     const shifts = await fetchShifts(dates);
-    if (!shifts.length) return say("No completed shifts in that period.");
+    if (!shifts.length) return note($("export"), "No completed shifts in that period.");
 
     const day = (d) => d.toLocaleDateString("sv-SE"); // YYYY-MM-DD
     const time = (d) => d.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" });
-    const rows = [["Date", "Check in", "Check out", "Hours"]];
+    const span = (a, b) => `${day(a)} ${time(a)}–${day(a) === day(b) ? "" : day(b) + " "}${time(b)}`;
+    const rows = [["Date", "Check in", "Check out", "Hours", "Changed"]];
+    const editedRows = [];
     let total = 0;
     for (const s of shifts) {
       const a = new Date(s.started_at), b = new Date(s.ended_at);
       const hours = (b - a) / 3600000;
       total += hours;
-      rows.push([day(a), time(a), time(b), Math.round(hours * 100) / 100]);
+      let change = "";
+      if (isEdited(s)) {
+        change = `From ${span(new Date(originalStart(s)), new Date(originalEnd(s)))} to ${span(a, b)}`;
+        editedRows.push(rows.length);
+      }
+      rows.push([day(a), time(a), time(b), Math.round(hours * 100) / 100, change]);
     }
-    rows.push(["Total", "", "", Math.round(total * 100) / 100]);
+    rows.push(["Total", "", "", Math.round(total * 100) / 100, ""]);
 
     const last = new Date(dates[1]);
     last.setDate(last.getDate() - 1);
@@ -59,7 +50,14 @@ $("download").onclick = async () => {
 
     if ($("format").value === "xlsx") {
       const book = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet(rows), "Hours");
+      const sheet = XLSX.utils.aoa_to_sheet(rows);
+      sheet["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 8 }, { wch: 62 }];
+      for (const r of editedRows) {
+        for (let c = 0; c < rows[r].length; c++) {
+          sheet[XLSX.utils.encode_cell({ r, c })].s = { fill: { patternType: "solid", fgColor: { rgb: "FFE699" } } };
+        }
+      }
+      XLSX.utils.book_append_sheet(book, sheet, "Hours");
       XLSX.writeFile(book, name + ".xlsx");
     } else {
       // Semicolons and decimal commas suit Norwegian Excel
@@ -72,8 +70,8 @@ $("download").onclick = async () => {
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     }
-    say("");
+    note($("export"), "");
   } catch (error) {
-    say(error.message);
+    note($("export"), error.message);
   }
 };
