@@ -45,7 +45,26 @@
   </form>
 
   <section id="clock" hidden>
-    <button id="logout">Log out</button>
+        <div class="topbar">
+      <details id="user">
+        <summary aria-label="Account menu">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/>
+          </svg>
+        </summary>
+        <div class="menu">
+          <button type="button" id="profilebtn">Profile</button>
+          <button type="button" id="logout">Log out</button>
+        </div>
+      </details>
+    </div>
+    <form id="profile" hidden>
+      <p id="myemail"></p>
+      <input name="first" placeholder="First name" required>
+      <input name="last" placeholder="Last name" required>
+      <button>Save</button>
+      <button type="button" id="closeprofile">Close</button>
+    </form>
     <p id="status"></p>
     <button id="in">Check In</button>
     <button id="out">Check Out</button>
@@ -77,6 +96,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="profile.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="export.js"></script>
 </body>
