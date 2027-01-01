@@ -34,7 +34,7 @@ button:disabled { opacity: .35; cursor: default; }
 
 /* Status card with a "ticket" edge */
 #status {
-  background: var(--surface); border: 1px solid var(--line); border-left: 4px dotted var(--accent);
+  background: var(--surface); border: 1px solid var(--line);
   border-radius: 14px; padding: 16px; font: 800 26px/1.1 var(--display); text-transform: uppercase;
 }
 #clock:has(#out:not(:disabled)) #status { border-color: var(--go); color: var(--go); }
