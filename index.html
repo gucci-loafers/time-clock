@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Clock</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Time Clock</h1>
+  <p id="message"></p>
+
+  <section id="auth" hidden>
+    <form id="login">
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>Log in</button>
+    </form>
+    <p>or</p>
+    <button id="google">Log in with Google</button>
+    <h2>Create account</h2>
+    <form id="register">
+      <input name="first" placeholder="First name" required>
+      <input name="last" placeholder="Last name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required>
+      <button>Create account</button>
+    </form>
+  </section>
+
+  <form id="verify" hidden>
+    <input name="code" inputmode="numeric" placeholder="Code from email" required>
+    <button>Verify</button>
+  </form>
+
+  <section id="clock" hidden>
+    <button id="logout">Log out</button>
+    <p id="status"></p>
+    <button id="in">Check In</button>
+    <button id="out">Check Out</button>
+    <h2><button id="prev">&larr;</button> <span id="month"></span> <button id="next">&rarr;</button></h2>
+    <table>
+      <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+      <tbody id="days"></tbody>
+    </table>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
