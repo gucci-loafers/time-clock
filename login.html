@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <h1>PUNCH MONKEY</h1>
@@ -41,7 +41,7 @@
     <input name="email" type="email" placeholder="Email" autocomplete="email" required>
     <button type="button" id="sendcode">Send code</button>
     <input name="code" inputmode="numeric" placeholder="Code from email" autocomplete="one-time-code" required>
-    <input name="password" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+    <input name="password" type="password" placeholder="New password" autocomplete="new-password" required>
     <button>Save new password</button>
     <button type="button" id="cancel">Cancel</button>
   </form>
@@ -52,7 +52,7 @@
       <label>First name <input name="first" autocomplete="given-name" required></label>
       <label>Last name <input name="last" autocomplete="family-name" required></label>
       <label>Email <input name="email" type="email" autocomplete="email" required></label>
-      <label>Password (8+ characters) <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" required></label>
       <p class="note" role="status"></p>
       <div class="actions">
         <button type="button" id="closeregister">Cancel</button>
@@ -65,5 +65,6 @@
   <script src="js/config.js?v=4"></script>
   <script src="js/common.js?v=6"></script>
   <script src="js/login.js?v=1"></script>
+  <script src="js/password.js?v=2"></script>
 </body>
 </html>

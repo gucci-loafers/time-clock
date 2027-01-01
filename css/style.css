@@ -98,6 +98,31 @@ summary {
   cursor: pointer;
 }
 
+/* New password field with a checkmark, added by password.js */
+.password {
+  position: relative;
+  display: grid; /* keeps the field's margin inside, so the checkmark lines up */
+}
+
+.password input { padding-right: 52px; }
+
+.password svg {
+  position: absolute;
+  right: 18px;
+  bottom: 20px; /* 8px margin below the field + 12px to centre it */
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--go);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.password.valid svg { visibility: visible; }
+
 /* ---------- Login ---------- */
 
 /* Text-only buttons */
