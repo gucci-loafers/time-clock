@@ -78,3 +78,16 @@ summary { cursor: pointer; padding: 12px; font-weight: 600; color: var(--accent)
 #user summary::-webkit-details-marker { display: none; }
 #user .menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; width: 160px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
 #user .menu button { width: 100%; margin: 0; background: transparent; border-color: transparent; color: var(--ink); }
+
+/* User menu: top right corner */
+#user { position: absolute; top: 16px; right: 16px; z-index: 10; }
+#user summary { width: 44px; height: 44px; }
+h1 img { max-width: calc(100% - 60px); } /* leaves room for the icon */
+
+/* Menu fits its content, text to the left */
+#user .menu { width: max-content; }
+#user .menu button { display: block; text-align: left; min-height: 44px; padding: 0 16px; border-radius: 10px; white-space: nowrap; }
+#user .menu button:hover { background: var(--chip); }
+
+body { position: relative; }
+.topbar { padding-top: 20px; }
