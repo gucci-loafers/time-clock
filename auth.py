@@ -4,6 +4,8 @@ import smtplib
 from contextlib import closing
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 from authlib.integrations.flask_client import OAuth, OAuthError
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
@@ -12,6 +14,11 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from db import get_db
 
 auth = Blueprint("auth", __name__)
+limiter = Limiter(get_remote_address, storage_uri="memory://")
+
+
+def submitted_email():
+    return request.form.get("email", "").strip().lower()
 
 oauth = OAuth()
 oauth.register(
@@ -39,6 +46,8 @@ def log_in(user_id):
 
 
 @auth.route("/register", methods=["GET", "POST"])
+@limiter.limit("10 per hour", methods=["POST"])
+@limiter.limit("3 per hour", methods=["POST"], key_func=submitted_email)
 def register():
     if request.method == "POST":
         email = request.form["email"].strip().lower()
@@ -68,6 +77,7 @@ def register():
 
 
 @auth.route("/verify", methods=["GET", "POST"])
+@limiter.limit("10 per minute", methods=["POST"])
 def verify():
     token = session.get("pending")
     with closing(get_db()) as db, db:
@@ -92,6 +102,7 @@ def verify():
 
 
 @auth.route("/login", methods=["GET", "POST"])
+@limiter.limit("10 per minute", methods=["POST"])
 def login():
     if request.method == "POST":
         with closing(get_db()) as db:

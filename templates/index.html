@@ -8,6 +8,10 @@
 </head>
 <body>
   <h1>Time Clock</h1>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>Log out</button>
+  </form>
   <p>{{ "Checked in since " + checked_in_at if checked_in_at else "Checked out" }}</p>
 
   <form method="post" action="{{ url_for('check_in') }}">

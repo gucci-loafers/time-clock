@@ -7,3 +7,5 @@ th, td { border: 1px solid #ccc; padding: 0.5rem; }
 td { height: 3.5rem; vertical-align: top; }
 
 input { display: block; margin: 0.5rem auto; padding: 0.6rem; font-size: 1rem; }
+
+button.logout { font-size: 0.9rem; padding: 0.4rem 0.8rem; }

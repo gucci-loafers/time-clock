@@ -1,10 +1,12 @@
 import calendar
 import os
+
 from contextlib import closing
 from datetime import datetime, timedelta
-
+from zoneinfo import ZoneInfo
+from auth import auth, limiter, oauth
 from dotenv import load_dotenv
-from flask import Flask, redirect, render_template, request, session, url_for
+from flask import Flask, redirect, render_template, request, session, url_for, flash
 from flask_wtf import CSRFProtect
 
 from auth import auth, oauth
@@ -17,6 +19,13 @@ app.config["GOOGLE_CLIENT_ID"] = os.environ["GOOGLE_CLIENT_ID"]
 app.config["GOOGLE_CLIENT_SECRET"] = os.environ["GOOGLE_CLIENT_SECRET"]
 CSRFProtect(app)
 oauth.init_app(app)
+limiter.init_app(app)
+
+
+@app.errorhandler(429)
+def too_many_requests(error):
+    flash("Too many attempts. Please wait and try again.")
+    return redirect(request.path)
 app.register_blueprint(auth)
 
 
@@ -26,13 +35,20 @@ def require_login():
         return redirect(url_for("auth.login"))
 
 
+TIMEZONE = ZoneInfo("Europe/Oslo")
+
+
+def local_now():
+    return datetime.now(TIMEZONE).replace(tzinfo=None)
+
+
 def now():
-    return datetime.now().isoformat(timespec="seconds")
+    return local_now().isoformat(timespec="seconds")
 
 
 @app.route("/")
 def home():
-    today = datetime.now()
+    today = local_now()
     year = request.args.get("year", today.year, type=int)
     month = request.args.get("month", today.month, type=int)
     if not (2000 <= year <= 2100 and 1 <= month <= 12):
