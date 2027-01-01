@@ -1,94 +1,351 @@
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 
+/* ---------- Theme ---------- */
+
 :root {
-  --bg: #101216; --surface: #191c22; --ink: #e9ebef; --muted: #9097a3; --line: #2b2f37;
-  --accent: #D16FA8; --on-accent: #101216; --chip: #23272e; --go: #6fd198;
-  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
   color-scheme: dark;
+
+  --bg: #101216;
+  --surface: #191c22;
+  --chip: #23272e;
+  --line: #2b2f37;
+
+  --ink: #e9ebef;
+  --muted: #9097a3;
+
+  --accent: #D16FA8;
+  --on-accent: #101216;
+  --go: #6fd198;
+
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
 }
+
+/* ---------- Base ---------- */
 
 * { box-sizing: border-box; }
+
 [hidden] { display: none !important; }
-body {
-  font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif;
-  background: var(--bg); color: var(--ink);
-  max-width: 480px; margin: 0 auto; padding: 16px; text-align: center;
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
-h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; line-height: 1; }
+
+body {
+  position: relative; /* anchors the user menu */
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "IBM Plex Sans", system-ui, sans-serif;
+  text-align: center;
+}
+
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 h1 { font-size: 40px; }
 h2 { font-size: 26px; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-input, button { font: inherit; border-radius: 999px; min-height: 48px; padding: 0 18px; }
-input { display: block; width: 100%; margin-bottom: 8px; border: 1px solid transparent; background: var(--chip); color: var(--ink); }
-button { width: 100%; margin-bottom: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
-button:disabled { opacity: .35; cursor: default; }
-#google { display: block; width: auto; margin: 0 auto 8px; padding: 0; background: none; border: 0; }
-#google img { display: block; height: 48px; width: auto; } 
-
-#logout, #forgot, #cancel {
-  display: block; width: auto; margin-left: auto; margin-right: auto;
-  background: transparent; border-color: transparent; color: var(--accent);
-}
-#logout { margin-right: 0; }
-
-/* Status card */
-#status {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 14px; padding: 10px; font: 800 26px/1.1 var(--display); text-transform: uppercase;
-}
-#clock:has(#out:not(:disabled)) #status { border-color: var(--go); color: var(--go); }
-
-#in, #out { width: calc(50% - 6px); min-height: 52px; font: 800 20px var(--display); text-transform: uppercase; }
-#in { background: var(--go); border-color: var(--go); }
-
-/* Month navigation */
-h2:has(#prev) { display: flex; align-items: center; justify-content: space-between; }
-#prev, #next { width: 48px; margin: 0; padding: 0; background: var(--chip); border-color: transparent; color: var(--ink); }
-
-/* Calendar */
-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px; }
-th { color: var(--muted); font-size: 12px; font-weight: 500; }
-td { height: 56px; vertical-align: top; padding: 4px 0; border-radius: 8px; font-size: 13px; color: var(--muted); }
-td:not(:empty) { background: var(--bg); }
-td strong { display: block; color: var(--ink); font-size: 11px; line-height: 1.3; }
-td:has(strong:not(:empty)) { box-shadow: inset 0 -3px 0 var(--accent); }
 
 /* Logo */
-h1 img { display: block; max-width: 100%; max-height: 100px; margin: 0 auto 0 0; }
+h1 img {
+  display: block;
+  max-width: calc(100% - 60px); /* leaves room for the user icon */
+  max-height: 100px;
+  margin: 0 auto 0 0;
+}
 
-/* Export */
+/* ---------- Form controls ---------- */
+
+input, button {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+}
+
+input {
+  display: block;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+summary {
+  padding: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Login ---------- */
+
+/* Text-only buttons */
+#forgot, #cancel {
+  display: block;
+  width: auto;
+  margin-left: auto;
+  margin-right: auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+#google {
+  display: block;
+  width: auto;
+  margin: 0 auto 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#google img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+/* ---------- Top bar and user menu ---------- */
+
+.topbar {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-top: 20px;
+}
+
+/* Top right corner of the page */
+#user {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+/* Round icon */
+#user summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  list-style: none;
+}
+
+#user summary::-webkit-details-marker { display: none; }
+
+#user .menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  width: max-content;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+#user .menu button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  border-color: transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+}
+
+#user .menu button:hover { background: var(--chip); }
+
+/* ---------- Clock: status, check in/out, timer ---------- */
+
+#status {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font: 800 26px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+/* Green while checked in (Check Out is enabled) */
+#clock:has(#out:not(:disabled)) #status {
+  border-color: var(--go);
+  color: var(--go);
+}
+
+.topbar #status {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+#in, #out {
+  width: calc(50% - 6px);
+  min-height: 52px;
+  font: 800 20px var(--display);
+  text-transform: uppercase;
+  vertical-align: top;
+}
+
+#in {
+  border-color: var(--go);
+  background: var(--go);
+}
+
+/* Takes the place of Check In while the clock is running */
+#timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50% - 6px);
+  height: 52px;
+  margin-bottom: 8px;
+  border: 1px solid var(--go);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--go);
+  font: 600 22px "IBM Plex Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+
+/* ---------- Calendar ---------- */
+
+/* Month navigation */
+h2:has(#prev) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#prev, #next {
+  width: 48px;
+  margin: 0;
+  padding: 0;
+  border-color: transparent;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-radius: 16px;
+  border-spacing: 3px;
+  background: var(--surface);
+  table-layout: fixed;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+td {
+  height: 56px;
+  padding: 4px 0;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  vertical-align: top;
+}
+
+td:not(:empty) { background: var(--bg); }
+
+/* Hours worked */
+td strong {
+  display: block;
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+td:has(strong:not(:empty)) { box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* ---------- Export ---------- */
+
 #export { margin-top: 16px; }
-summary { cursor: pointer; padding: 12px; font-weight: 600; color: var(--accent); }
 
-.dd { margin-bottom: 8px; background: var(--chip); border-radius: 24px; text-align: left; }
-.dd summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 24px 0 20px; color: var(--ink); font-weight: 400; list-style: none; }
+/* Dropdowns (built in dropdown.js) */
+.dd {
+  margin-bottom: 8px;
+  border-radius: 24px;
+  background: var(--chip);
+  text-align: left;
+}
+
+.dd summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 24px 0 20px;
+  color: var(--ink);
+  font-weight: 400;
+  list-style: none;
+}
+
 .dd summary::-webkit-details-marker { display: none; }
 .dd summary::after { content: "▾"; }
 .dd[open] summary::after { content: "▴"; }
-.dd button { display: block; width: calc(100% - 12px); min-height: 44px; margin: 0 6px 6px; padding: 0 14px; text-align: left; background: transparent; border: 0; border-radius: 16px; color: var(--ink); font-weight: 400; }
-.dd button[aria-pressed="true"] { font-weight: 600; color: var(--accent); }
-.dd button:hover, .dd button:focus-visible { background: var(--accent); color: var(--on-accent); }
 
-/* Profile */
-.topbar { display: flex; gap: 14px; align-items: stretch; margin-bottom: 12px; }
-.topbar #status { flex: 1; margin: 0; display: flex; align-items: center; justify-content: center; }
-#user { position: relative; display: flex; align-items: center; }
-#user summary { list-style: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
-#user summary::-webkit-details-marker { display: none; }
-#user .menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 10; width: 160px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-#user .menu button { width: 100%; margin: 0; background: transparent; border-color: transparent; color: var(--ink); }
+.dd button {
+  display: block;
+  width: calc(100% - 12px);
+  min-height: 44px;
+  margin: 0 6px 6px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+  text-align: left;
+}
 
-/* User menu: top right corner */
-#user { position: absolute; top: 16px; right: 16px; z-index: 10; }
-#user summary { width: 44px; height: 44px; }
-h1 img { max-width: calc(100% - 60px); } /* leaves room for the icon */
+.dd button:hover, .dd button:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 
-/* Menu fits its content, text to the left */
-#user .menu { width: max-content; }
-#user .menu button { display: block; text-align: left; min-height: 44px; padding: 0 16px; border-radius: 10px; white-space: nowrap; }
-#user .menu button:hover { background: var(--chip); }
-
-body { position: relative; }
-.topbar { padding-top: 20px; }
+/* The selected option already shows in the summary */
 .dd button[aria-pressed="true"] { display: none; }

@@ -12,6 +12,24 @@ function show(view) {
   for (const id of ["auth", "verify", "recover", "clock"]) $(id).hidden = id !== view;
 }
 
+let ticker;
+
+function setTimer(startedAt) {
+  clearInterval(ticker);
+  $("in").hidden = !!startedAt;
+  $("timer").hidden = !startedAt;
+  if (!startedAt) return;
+
+  const tick = () => {
+    const s = Math.max(0, Math.floor((Date.now() - new Date(startedAt)) / 1000));
+    $("timer").textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
+      .map((n) => String(n).padStart(2, "0"))
+      .join(":");
+  };
+  tick();
+  ticker = setInterval(tick, 1000);
+}
+
 async function draw() {
   const year = shown.getFullYear();
   const month = shown.getMonth();
@@ -27,6 +45,7 @@ async function draw() {
     : "Checked out";
   $("in").disabled = !!open.data;
   $("out").disabled = !open.data;
+  setTimer(open.data?.started_at);
   $("month").textContent = shown.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   const totals = {};
