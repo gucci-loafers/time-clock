@@ -49,11 +49,13 @@ async function draw() {
   monthShifts = [...done.data, ...[open.data].filter((s) => s && inMonth(s))];
 
   const totals = {};
-  const edited = new Set();
+  const states = {}; // the color of each day: active, edited or done
   for (const s of monthShifts) {
     const start = new Date(s.started_at);
     if (s.ended_at) totals[start.getDate()] = (totals[start.getDate()] || 0) + (new Date(s.ended_at) - start);
-    if (isEdited(s)) edited.add(start.getDate());
+    const day = start.getDate();
+    if (!s.ended_at) states[day] = "active";
+    else if (states[day] !== "active") states[day] = isEdited(s) ? "edited" : states[day] || "done";
   }
 
   const blanks = (shown.getDay() + 6) % 7;
@@ -61,7 +63,7 @@ async function draw() {
   let html = "<tr>" + "<td></td>".repeat(blanks);
   for (let day = 1; day <= length; day++) {
     const total = day in totals ? fmtDuration(totals[day]) : "";
-    html += `<td${edited.has(day) ? ' class="edited"' : ""}><button type="button" class="day" data-date="${year}-${month + 1}-${day}">${day}<strong>${total}</strong></button></td>`;
+    html += `<td class="${states[day] || ""}"><button type="button" class="day" data-date="${year}-${month + 1}-${day}">${day}<strong>${total}</strong></button></td>`;
     if ((blanks + day) % 7 === 0) html += "</tr><tr>";
   }
   $("days").innerHTML = html + "</tr>";

@@ -1,6 +1,6 @@
 {
-  "name": "Time Clock",
-  "short_name": "Time Clock",
+  "name": "Monkey Punch",
+  "short_name": "Monkey Punch",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#101216",
