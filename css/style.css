@@ -352,8 +352,6 @@ td.edited strong { color: var(--edited); }
 
 /* ---------- Export ---------- */
 
-#export { margin-top: 16px; }
-
 /* Dropdowns (built in dropdown.js) */
 .dd {
   margin-bottom: 8px;

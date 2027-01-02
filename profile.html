@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <h1>MONKEY PUNCH</h1>
@@ -35,8 +35,8 @@
       <button>Change password</button>
     </form>
 
-    <details id="export">
-      <summary>Export hours</summary>
+    <section id="export" class="stack">
+      <h2>Export hours</h2>
       <select id="format">
         <option value="xlsx">Excel (.xlsx)</option>
         <option value="csv">CSV (.csv)</option>
@@ -53,7 +53,7 @@
       </div>
       <p class="note" role="status"></p>
       <button type="button" id="download">Download</button>
-    </details>
+    </section>
 
     <section id="autoexport">
       <h2>Monthly email</h2>
