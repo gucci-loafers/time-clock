@@ -301,6 +301,7 @@ table {
   border-spacing: 3px;
   background: var(--surface);
   table-layout: fixed;
+  touch-action: pan-y pinch-zoom; /* sideways swipes change month, see app.js */
 }
 
 th {

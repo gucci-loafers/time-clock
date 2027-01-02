@@ -92,6 +92,27 @@ for (const [id, fn] of [["in", "check_in"], ["out", "check_out"]]) {
 $("prev").onclick = () => { shown.setMonth(shown.getMonth() - 1); draw(); };
 $("next").onclick = () => { shown.setMonth(shown.getMonth() + 1); draw(); };
 
+/* Swipe the calendar on a phone: left for the next month, right for the previous */
+const calendar = document.querySelector("table");
+let swipe = null; // where the finger started
+
+calendar.addEventListener("touchstart", (e) => {
+  const t = e.touches[0];
+  swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; // two fingers is a zoom
+}, { passive: true });
+
+calendar.addEventListener("touchcancel", () => (swipe = null));
+
+calendar.addEventListener("touchend", (e) => {
+  if (!swipe) return;
+  const x = e.changedTouches[0].clientX - swipe.x;
+  const y = e.changedTouches[0].clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return; // a tap or a scroll
+  e.preventDefault(); // do not open the day under the finger
+  $(x < 0 ? "next" : "prev").click();
+});
+
 /* User menu */
 $("profilebtn").onclick = () => (location.href = "profile.html");
 $("statsbtn").onclick = () => (location.href = "stats.html");
