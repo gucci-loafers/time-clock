@@ -3,6 +3,7 @@ shown.setDate(1);
 
 let ticker;
 let latest = 0;
+let monthShifts = []; // the punches in the calendar right now, oldest first
 
 function setTimer(startedAt) {
   clearInterval(ticker);
@@ -24,7 +25,7 @@ async function draw() {
   const call = ++latest;
   const year = shown.getFullYear();
   const month = shown.getMonth();
-  const open = await db.from("shifts").select("started_at").is("ended_at", null).maybeSingle();
+  const open = await db.from("shifts").select(SHIFT_COLUMNS).is("ended_at", null).maybeSingle();
   const done = await db.from("shifts").select(SHIFT_COLUMNS)
     .not("ended_at", "is", null)
     .gte("started_at", new Date(year, month, 1).toISOString())
@@ -41,11 +42,17 @@ async function draw() {
   setTimer(open.data?.started_at);
   $("month").textContent = fmtMonth(shown);
 
+  const inMonth = (s) => {
+    const d = new Date(s.started_at);
+    return d.getFullYear() === year && d.getMonth() === month;
+  };
+  monthShifts = [...done.data, ...[open.data].filter((s) => s && inMonth(s))];
+
   const totals = {};
   const edited = new Set();
-  for (const s of done.data) {
+  for (const s of monthShifts) {
     const start = new Date(s.started_at);
-    totals[start.getDate()] = (totals[start.getDate()] || 0) + (new Date(s.ended_at) - start);
+    if (s.ended_at) totals[start.getDate()] = (totals[start.getDate()] || 0) + (new Date(s.ended_at) - start);
     if (isEdited(s)) edited.add(start.getDate());
   }
 
@@ -54,11 +61,18 @@ async function draw() {
   let html = "<tr>" + "<td></td>".repeat(blanks);
   for (let day = 1; day <= length; day++) {
     const total = day in totals ? fmtDuration(totals[day]) : "";
-    html += `<td${edited.has(day) ? ' class="edited"' : ""}>${day}<br><strong>${total}</strong></td>`;
+    html += `<td${edited.has(day) ? ' class="edited"' : ""}><button type="button" class="day" data-date="${year}-${month + 1}-${day}">${day}<strong>${total}</strong></button></td>`;
     if ((blanks + day) % 7 === 0) html += "</tr><tr>";
   }
   $("days").innerHTML = html + "</tr>";
 }
+
+$("days").onclick = (e) => {
+  const button = e.target.closest(".day");
+  if (!button) return;
+  const [y, m, d] = button.dataset.date.split("-").map(Number);
+  showDay(new Date(y, m - 1, d));
+};
 
 $("logout").onclick = async () => {
   const { error } = await db.auth.signOut({ scope: "local" });

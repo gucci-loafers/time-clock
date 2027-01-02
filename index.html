@@ -8,7 +8,7 @@
   <title>PUNCH MONKEY</title>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <h1>PUNCH MONKEY</h1>
@@ -39,9 +39,50 @@
     </table>
   </section>
 
+  <!-- The punches of one day, opened from the calendar -->
+  <dialog id="daybox" aria-labelledby="daytitle">
+    <div>
+      <h2 id="daytitle"></h2>
+      <ul id="punches"></ul>
+      <button type="button" id="closeday">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="deletebox" aria-labelledby="deletetitle">
+    <form method="dialog">
+      <h2 id="deletetitle">Delete this punch?</h2>
+      <p id="deletetext"></p>
+      <p>This cannot be undone.</p>
+      <div class="actions">
+        <button value="cancel">Cancel</button>
+        <button value="delete" class="delete">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One entry in the list, filled in by punches.js -->
+  <template id="punch">
+    <li class="punch">
+      <p class="span"></p>
+      <p class="duration"></p>
+      <p class="change" hidden></p>
+      <form class="stack" hidden>
+        <label>Check in <input name="start" type="datetime-local" required></label>
+        <label>Check out <input name="end" type="datetime-local" required></label>
+        <button>Save changes</button>
+      </form>
+      <p class="note" role="status"></p>
+      <div class="actions">
+        <button type="button" class="edit">Edit</button>
+        <button type="button" class="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script src="js/config.js?v=4"></script>
   <script src="js/common.js?v=6"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/punches.js?v=1"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>
