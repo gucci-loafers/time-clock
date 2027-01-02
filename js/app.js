@@ -40,13 +40,20 @@ async function draw() {
   $("in").disabled = !!open.data;
   $("out").disabled = !open.data;
   setTimer(open.data?.started_at);
-  $("month").textContent = fmtMonth(shown);
 
   const inMonth = (s) => {
     const d = new Date(s.started_at);
     return d.getFullYear() === year && d.getMonth() === month;
   };
   monthShifts = [...done.data, ...[open.data].filter((s) => s && inMonth(s))];
+
+  drawCalendar(year, month);
+  if ($("daybox").open) drawDay(); // opened before the punches were loaded
+}
+
+// Draws the month with the punches in monthShifts
+function drawCalendar(year, month) {
+  $("month").textContent = fmtMonth(new Date(year, month, 1));
 
   const totals = {};
   const states = {}; // the color of each day: active, edited or done
@@ -58,7 +65,7 @@ async function draw() {
     else if (states[day] !== "active") states[day] = isEdited(s) ? "edited" : states[day] || "done";
   }
 
-  const blanks = (shown.getDay() + 6) % 7;
+  const blanks = (new Date(year, month, 1).getDay() + 6) % 7;
   const length = new Date(year, month + 1, 0).getDate();
   let html = "<tr>" + "<td></td>".repeat(blanks);
   for (let day = 1; day <= length; day++) {
@@ -67,6 +74,31 @@ async function draw() {
     if ((blanks + day) % 7 === 0) html += "</tr><tr>";
   }
   $("days").innerHTML = html + "</tr>";
+}
+
+// Slides the old month out and the new one in. Step is 1 for the next month, -1 for the previous.
+function changeMonth(step) {
+  const table = $("calendar").querySelector("table");
+  $("calendar").querySelector(".old")?.remove(); // still sliding from the last time
+  const old = table.cloneNode(true);
+
+  // Show the dates right away. The hours appear when draw() has loaded them.
+  shown.setMonth(shown.getMonth() + step);
+  monthShifts = [];
+  drawCalendar(shown.getFullYear(), shown.getMonth());
+  draw();
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  old.className = "old";
+  old.inert = true;
+  old.querySelector("#days").removeAttribute("id");
+  table.after(old);
+
+  const timing = { duration: 280, easing: "ease-out" };
+  const away = (side) => `translateX(calc(${side * 100}% + ${side * 16}px))`;
+  table.getAnimations().forEach((animation) => animation.cancel());
+  table.animate({ transform: [away(step), "none"] }, timing);
+  old.animate({ transform: ["none", away(-step)] }, timing).onfinish = () => old.remove();
 }
 
 $("days").onclick = (e) => {
@@ -89,28 +121,27 @@ for (const [id, fn] of [["in", "check_in"], ["out", "check_out"]]) {
   };
 }
 
-$("prev").onclick = () => { shown.setMonth(shown.getMonth() - 1); draw(); };
-$("next").onclick = () => { shown.setMonth(shown.getMonth() + 1); draw(); };
+$("prev").onclick = () => changeMonth(-1);
+$("next").onclick = () => changeMonth(1);
 
 /* Swipe the calendar on a phone: left for the next month, right for the previous */
-const calendar = document.querySelector("table");
 let swipe = null; // where the finger started
 
-calendar.addEventListener("touchstart", (e) => {
+$("calendar").addEventListener("touchstart", (e) => {
   const t = e.touches[0];
   swipe = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; // two fingers is a zoom
 }, { passive: true });
 
-calendar.addEventListener("touchcancel", () => (swipe = null));
+$("calendar").addEventListener("touchcancel", () => (swipe = null));
 
-calendar.addEventListener("touchend", (e) => {
+$("calendar").addEventListener("touchend", (e) => {
   if (!swipe) return;
   const x = e.changedTouches[0].clientX - swipe.x;
   const y = e.changedTouches[0].clientY - swipe.y;
   swipe = null;
   if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return; // a tap or a scroll
   e.preventDefault(); // do not open the day under the finger
-  $(x < 0 ? "next" : "prev").click();
+  changeMonth(x < 0 ? 1 : -1);
 });
 
 /* User menu */

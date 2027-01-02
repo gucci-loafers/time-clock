@@ -8,7 +8,7 @@
   <title>MONKEY PUNCH</title>
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
   <h1>MONKEY PUNCH</h1>
@@ -33,10 +33,12 @@
     <div id="timer" role="timer" hidden></div>
     <button id="out">Check Out</button>
     <h2><button id="prev">&laquo;</button> <span id="month"></span> <button id="next">&raquo;</button></h2>
-    <table>
-      <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
-      <tbody id="days"></tbody>
-    </table>
+    <div id="calendar">
+      <table>
+        <thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+        <tbody id="days"></tbody>
+      </table>
+    </div>
   </section>
 
   <!-- The punches of one day, opened from the calendar -->
@@ -83,6 +85,6 @@
   <script src="js/config.js?v=4"></script>
   <script src="js/common.js?v=6"></script>
   <script src="js/punches.js?v=1"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

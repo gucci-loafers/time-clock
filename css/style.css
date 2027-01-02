@@ -292,6 +292,20 @@ h2:has(#prev) {
   color: var(--ink);
 }
 
+/* Cuts off the months at the sides while they slide */
+#calendar {
+  position: relative;
+  overflow-x: clip;
+  touch-action: pan-y pinch-zoom; /* sideways swipes change month, see app.js */
+}
+
+/* The month that slides out */
+#calendar .old {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 table {
   width: 100%;
   padding: 4px;
@@ -301,7 +315,6 @@ table {
   border-spacing: 3px;
   background: var(--surface);
   table-layout: fixed;
-  touch-action: pan-y pinch-zoom; /* sideways swipes change month, see app.js */
 }
 
 th {
