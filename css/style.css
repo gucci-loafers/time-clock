@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 
+
 /* ---------- Theme ---------- */
 
 :root {
@@ -311,28 +312,12 @@ th {
 
 td {
   height: 56px;
-  padding: 0;
-  border-radius: 8px;
-  vertical-align: top;
-}
-
-/* A day, opens its punches */
-.day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 56px;
-  margin: 0;
   padding: 4px 0;
-  border: 0;
   border-radius: 8px;
-  background: transparent;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 400;
+  vertical-align: top;
 }
-
-.day:hover { background: var(--chip); }
 
 td:not(:empty) { background: var(--bg); }
 
@@ -437,7 +422,7 @@ td.edited strong { color: var(--edited); }
 .note:empty { display: none; }
 
 #punches {
-  margin: 0 0 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -483,100 +468,12 @@ td.edited strong { color: var(--edited); }
 
 .punch .delete { color: var(--accent); }
 
-/* On/off switch with its text to the left */
-.switch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.switch input {
-  position: relative;
-  flex: none;
-  appearance: none;
-  width: 52px;
-  min-height: 30px;
-  margin: 0;
-  padding: 0;
-  border-color: var(--line);
-  cursor: pointer;
-  transition: background .15s;
-}
-
-.switch input::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--muted);
-  transition: transform .15s;
-}
-
-.switch input:checked { background: var(--go); }
-
-.switch input:checked::before {
-  background: var(--on-accent);
-  transform: translateX(22px);
-}
-
-/* Pick one of a few options */
-.choice {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.choice legend {
-  padding: 0 0 4px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.choice label {
-  position: relative;
-  flex: 1;
-  padding: 9px 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--chip);
-  cursor: pointer;
-}
-
-.choice label:has(:checked) {
-  border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.choice label:has(:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* The radio button itself is invisible, but still works with the keyboard */
-.choice input {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
 /* ---------- Dialogs ---------- */
 
 dialog {
   width: calc(100% - 32px);
   max-width: 360px;
-  padding: 0; /* on the content instead, so clicks there count as inside */
+  padding: 0; /* on the form instead, so clicks there count as inside */
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
@@ -584,7 +481,7 @@ dialog {
 }
 
 dialog::backdrop { background: rgb(0 0 0 / .6); }
-dialog > * { padding: 20px; }
+dialog form { padding: 20px; }
 dialog h2 { margin: 0 0 12px; }
 dialog p { margin: 0; }
 #deletetext { font-weight: 600; }
@@ -592,7 +489,7 @@ dialog .stack { margin: 0; }
 dialog .actions { margin-top: 20px; }
 
 /* The button that goes ahead */
-#deletebox .delete, dialog .primary {
+dialog .delete, dialog .primary {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
